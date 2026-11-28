@@ -1,0 +1,832 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>促销保供助手｜王若 · FDE 渠道智能体提案</title>
+<style>
+:root {
+  color-scheme: light;
+  --paper: #fffdf9;
+  --ground: #f4f0e8;
+  --ink: #24251e;
+  --muted: #565b50;
+  --line: #dedbd0;
+  --coffee: #79442f;
+  --sand: #f5ece0;
+  --green: #204b3d;
+  --pale: #eaf1e9;
+  --alert: #853b28;
+  --alert-bg: #faeee6;
+  font: 16px/1.7 -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--ground); color: var(--ink); }
+h1, h2, h3, h4, p, figure, dl { margin: 0; }
+p + p { margin-top: .65em; }
+a { color: var(--coffee); text-underline-offset: .2em; }
+a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, [tabindex="0"]:focus-visible {
+  outline: 2px solid var(--green); outline-offset: 3px;
+}
+[hidden] { display: none !important; }
+.shell { width: min(1136px, calc(100% - 64px)); margin-inline: auto; }
+.hero { background: var(--paper); border-top: 5px solid var(--green); border-bottom: 1px solid var(--line); }
+.hero .shell { padding-block: clamp(24px, 4vw, 52px) 25px; }
+.hero-top { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(245px, .8fr); gap: clamp(22px, 5vw, 72px); align-items: center; }
+.eyebrow { color: var(--green); font-weight: 700; font-size: .82rem; letter-spacing: .045em; }
+h1 { margin-top: 5px; font-size: clamp(2.5rem, 5.5vw, 4.4rem); line-height: 1.15; letter-spacing: -.045em; }
+.hero-description { margin-top: 13px; max-width: 38ch; font-size: clamp(1rem, 1.75vw, 1.16rem); }
+.proposal-facts { display: grid; grid-template-columns: minmax(62px, auto) 1fr; gap: 4px 14px; margin-top: 15px; font-size: .91rem; }
+.proposal-facts dt { color: var(--muted); }
+.proposal-facts dd { margin: 0; font-weight: 650; }
+.hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin-top: 18px; }
+.button {
+  display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-height: 42px;
+  padding: 7px 15px; border-radius: 7px; border: 1px solid var(--green);
+  background: var(--green); color: #fff; font: inherit; font-weight: 700; font-size: .9rem;
+  cursor: pointer; text-decoration: none;
+}
+.button:hover { background: #143b2e; }
+.button.secondary { background: var(--paper); color: var(--green); }
+.button.secondary:hover { background: var(--pale); }
+.hero-result { background: var(--pale); border: 1px solid #cbd9cc; border-radius: 14px; padding: clamp(16px, 2.6vw, 25px); }
+.hero-result .eyebrow { letter-spacing: 0; }
+.hero-result strong { display: block; margin-block: 4px 5px; color: var(--green); font-size: clamp(1.4rem, 2.8vw, 2.05rem); line-height: 1.35; }
+.hero-result .note { margin-top: 8px; }
+.module-nav { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 9px; margin-top: 24px; }
+.module-nav a {
+  display: block; padding: 9px 11px; border: 1px solid var(--line); border-radius: 8px;
+  color: var(--ink); text-decoration: none; font-size: .84rem; line-height: 1.45;
+}
+.module-nav a:hover { border-color: var(--green); }
+.module-nav a strong { display: block; margin-bottom: 3px; color: var(--green); font-size: .95rem; }
+.module-nav .nav-demo { background: var(--pale); border-color: #cbd9cc; }
+.research-link { display: inline-block; margin-top: 9px; font-size: .85rem; }
+main.shell { display: grid; gap: 16px; padding-block: 22px 52px; }
+.panel { min-width: 0; padding: clamp(17px, 3vw, 34px); border: 1px solid var(--line); border-radius: 14px; background: var(--paper); }
+[id] { scroll-margin-top: 15px; }
+h2 { margin-bottom: 9px; font-size: clamp(1.45rem, 3vw, 2.02rem); line-height: 1.35; letter-spacing: -.02em; }
+h3 { margin-block: 13px 6px; font-size: 1.08rem; line-height: 1.45; }
+h4 { margin-block: 12px 5px; font-size: 1rem; }
+.section-lead { color: var(--green); font-weight: 700; }
+.note, .refs { color: var(--muted); font-size: .84rem; line-height: 1.6; }
+ul, ol { margin: 8px 0 0; padding-left: 1.3em; }
+li + li { margin-top: .35em; }
+.steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); list-style: none; padding: 0; gap: 12px; margin-top: 13px; }
+.steps li { margin: 0; padding: 10px 13px; border-left: 3px solid #c1cfc2; background: #f0f4ec; }
+.steps strong { display: block; color: var(--green); margin-bottom: 3px; }
+.scene, .output { padding: 13px 16px; margin-top: 12px; background: var(--sand); border-radius: 8px; }
+.output { background: var(--pale); }
+.scene h3, .output h3 { margin-top: 0; }
+.formula { font-weight: 700; font-variant-numeric: tabular-nums; }
+.table-wrap { margin-block: 10px 7px; overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: .9rem; line-height: 1.55; }
+th, td { padding: 9px 10px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); overflow-wrap: anywhere; }
+thead th { background: var(--sand); color: #623925; }
+.analysis-table { table-layout: fixed; }
+.analysis-table th:first-child { width: 16%; }
+.keywords-table th:nth-child(2) { width: 25%; }
+.channels-table { table-layout: fixed; }
+.channels-table th:first-child { width: 22%; }
+.channels-table th:last-child, .channels-table td:last-child { width: 15%; text-align: right; font-variant-numeric: tabular-nums; }
+.data { table-layout: fixed; }
+.data th:first-child { width: 22%; }
+details { min-width: 0; border: 1px solid var(--line); border-radius: 8px; margin-top: 9px; }
+summary { padding: 9px 13px; cursor: pointer; color: var(--green); font-weight: 720; }
+summary:hover { background: var(--pale); border-radius: 8px; }
+summary .note { display: block; margin-left: 1.05em; font-weight: 400; }
+.detail-content { padding: 4px 13px 13px; }
+.detail-content h3:first-child { margin-top: 0; }
+.research { background: #f9f6ef; }
+.research details { background: var(--paper); }
+.research details > summary { padding-block: 12px; }
+.business-flow { margin-top: 9px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.business-flow > div { padding: 9px 11px; background: var(--sand); border-radius: 6px; }
+.business-flow dt { font-weight: 700; color: var(--coffee); }
+.business-flow dd { margin: 3px 0 0; }
+.demo-panel { border-color: #c8d7ca; }
+.demo-heading { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 2px 15px; margin-bottom: 13px; }
+.demo-heading h2 { margin-bottom: 2px; }
+@media (max-width: 805px) {
+  .module-nav { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media screen and (max-width: 620px) {
+  .shell { width: calc(100% - 28px); }
+  .hero-top, .steps, .business-flow { grid-template-columns: 1fr; }
+  .hero .shell { padding-bottom: 16px; }
+  .hero-result strong { font-size: 1.45rem; }
+  .module-nav { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 14px; gap: 6px; }
+  .module-nav a { padding: 7px 8px; }
+  main.shell { gap: 9px; padding-top: 12px; }
+  .analysis-table, .analysis-table tbody, .analysis-table tr { display: block; }
+  .analysis-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .analysis-table tbody tr { margin-bottom: 9px; border: 1px solid var(--line); }
+  .analysis-table tbody th:first-child { display: block; width: 100%; background: var(--sand); }
+  .analysis-table td { display: block; padding: 6px 8px; }
+  .analysis-table td:last-child { border-bottom: 0; }
+  .analysis-table td::before { content: attr(data-label); display: block; font-size: .77rem; font-weight: 700; color: var(--muted); }
+  .channels-table th:first-child { width: 27%; }
+  .channels-table th:last-child, .channels-table td:last-child { width: 21%; }
+  .channels-table th, .channels-table td, .data th, .data td { padding: 6px 4px; font-size: .81rem; }
+}
+@media print {
+  @page { size: A4; margin: 13mm; }
+  :root { font-size: 10.5pt; }
+  body { background: #fff; }
+  .shell { width: 100%; }
+  .hero .shell { padding-block: 9px; }
+  h1 { font-size: 31pt; }
+  main.shell { display: block; padding-block: 8px; }
+  .panel { border: 0; margin-top: 8px; padding: 5px 0; }
+  .hero-actions, .module-nav, .research-link { display: none; }
+  h2, h3, summary { break-after: avoid; }
+  .scene, .output, .steps li, tr { break-inside: avoid; }
+  .table-wrap { overflow: visible; }
+  .hero-result, .scene, .output, thead th { print-color-adjust: exact; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+  .radar {
+    color-scheme: light;
+    --surface: #fffefa;
+    --ink: #182a23;
+    --muted: #4b6055;
+    --line: #d7ded4;
+    --green: #204b3d;
+    --green-pale: #e6f2e9;
+    --dark: #163b30;
+    --risk: #973f20;
+    --risk-pale: #fff0e2;
+    --pending: #715421;
+    --pending-pale: #f8f0d9;
+    color: var(--ink);
+    line-height: 1.55;
+  }
+  .radar button, .radar textarea { font: inherit; }
+  .radar button { cursor: pointer; }
+  .radar button:disabled { cursor: default; opacity: .6; }
+  .radar :focus-visible { outline: 3px solid #1b7358; outline-offset: 3px; }
+  .radar h2, .radar h3, .radar p, .radar dl, .radar dd, .radar ol, .radar ul { margin: 0; }
+  .radar h2 { font-size: 1.22rem; line-height: 1.28; }
+  .radar h3 { font-size: 1rem; }
+  .radar strong, .radar b { font-weight: 700; }
+  .radar small { font-size: .8rem; }
+  .radar .app { display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 18px; align-items: start; }
+  .radar .surface { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; min-width: 0; }
+  .radar .queue { padding: 17px 13px 13px; }
+  .radar .queue header { padding: 1px 6px 11px; }
+  .radar .queue p { margin-top: 5px; color: var(--muted); font-size: .8rem; }
+  .radar .store-list { display: grid; gap: 5px; list-style: none; padding: 0; }
+  .radar .store-button {
+    display: grid; grid-template-columns: 1fr auto; align-items: baseline; gap: 3px 5px;
+    width: 100%; padding: 9px 9px; border: 1px solid transparent; border-radius: 8px;
+    background: transparent; color: var(--ink); text-align: left;
+  }
+  .radar .store-button:hover { background: #f0f4ee; }
+  .radar .store-button[aria-pressed="true"] { background: #e8f2e9; border-color: #a8c8b5; }
+  .radar .store-button span:first-child { font-weight: 700; white-space: nowrap; }
+  .radar .store-button small { grid-column: 1 / -1; color: var(--muted); }
+  .radar .badge { display: inline-block; padding: 2px 7px; border-radius: 5px; font-size: .7rem; font-weight: 700; white-space: nowrap; }
+  .radar .risk { background: var(--risk-pale); color: var(--risk); }
+  .radar .ok { background: var(--green-pale); color: var(--green); }
+  .radar .pending { background: var(--pending-pale); color: var(--pending); }
+  .radar .workspace { padding: clamp(15px, 2.9vw, 27px); }
+  .radar .detail-head { display: flex; flex-wrap: wrap; align-items: center; gap: 5px 10px; }
+  .radar .detail-head h2 { font-size: clamp(1.5rem, 3.5vw, 1.85rem); }
+  .radar .sku { color: var(--muted); font-size: .9rem; margin-top: 2px; }
+  .radar .scenario { margin-top: 16px; padding: 14px; border-radius: 10px; background: #f0f4ed; }
+  .radar .scenario h3 { margin-bottom: 8px; }
+  .radar .controls { display: flex; flex-wrap: wrap; gap: 7px; }
+  .radar .control, .radar .primary, .radar .secondary {
+    min-height: 40px; padding: 7px 12px; font-size: .86rem; font-weight: 650;
+    border: 1px solid #b6c5ba; border-radius: 7px; background: var(--surface); color: var(--ink);
+  }
+  .radar .control:not(:disabled):hover, .radar .secondary:hover { background: #e8f0e9; }
+  .radar .control[aria-pressed="true"], .radar .primary { background: var(--green); color: white; border-color: var(--green); }
+  .radar .control[aria-pressed="true"]:not(:disabled):hover, .radar .primary:hover { background: #104834; }
+  .radar .result { font-weight: 650; margin-top: 10px; font-size: .9rem; }
+  .radar .result[data-status="risk"] { color: var(--risk); }
+  .radar .result[data-status="ok"] { color: var(--green); }
+  .radar .result[data-status="pending"] { color: var(--pending); }
+  .radar .metrics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-block: 14px; }
+  .radar .metric { padding: 10px 12px; border: 1px solid var(--line); border-radius: 9px; }
+  .radar .metric dt { color: var(--muted); font-size: .79rem; }
+  .radar .metric dd { font-size: clamp(1.2rem, 4vw, 1.63rem); font-weight: 750; font-variant-numeric: tabular-nums; }
+  .radar .metric dd[data-tone="risk"] { color: var(--risk); }
+  .radar .unit { font-size: .75rem; font-weight: 550; margin-left: 4px; color: var(--muted); }
+  .radar .timeline-title { margin: 15px 0 7px; }
+  .radar .timeline { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .radar .stage { padding: 10px 11px; border: 1px solid var(--line); border-top: 3px solid #78a68d; border-radius: 9px; }
+  .radar .stage.needs-stock { border-top-color: #c36e4b; }
+  .radar .stage h3 { font-size: .89rem; }
+  .radar .stage dl { font-size: .77rem; margin-top: 6px; }
+  .radar .stage dl div { display: flex; gap: 5px; justify-content: space-between; }
+  .radar .stage dt { color: var(--muted); }
+  .radar .stage dd { font-variant-numeric: tabular-nums; font-weight: 650; text-align: right; }
+  .radar .stage dd.short { color: var(--risk); }
+  .radar .bar { display: flex; height: 6px; border-radius: 10px; background: #e5ebe3; overflow: hidden; margin: 10px 0 6px; }
+  .radar .bar .served { background: #45836a; }
+  .radar .bar .unmet { background: #c36e4b; }
+  .radar .legend { display: flex; flex-wrap: wrap; gap: 4px 15px; margin-top: 8px; font-size: .76rem; color: var(--muted); }
+  .radar .legend span::before { content: ""; display: inline-block; width: .6em; height: .6em; margin-right: 5px; border-radius: 2px; background: #45836a; }
+  .radar .legend span:last-child::before { background: #c36e4b; }
+  .radar .missing { padding: 14px; border: 1px solid #dacb9f; border-radius: 9px; background: var(--pending-pale); margin-block: 14px; }
+  .radar .actions { display: block; border-top: 1px solid var(--line); margin-top: 15px; padding-top: 13px; }
+  .radar .action-row { display: flex; flex-wrap: wrap; gap: 9px; align-items: center; }
+  .radar .action-row small { color: var(--muted); }
+  .radar .todo { margin-top: 11px; display: grid; gap: 8px; }
+  .radar textarea {
+    display: block; width: 100%; min-height: 7.6em; resize: vertical; padding: 10px;
+    background: #f1f5ef; border: 1px solid var(--line); border-radius: 7px; color: var(--ink); font-size: .88rem;
+  }
+  .radar details { margin-top: 12px; color: var(--muted); font-size: .8rem; }
+  .radar summary { cursor: pointer; min-height: 32px; padding-block: 5px; }
+  .radar details p + p { margin-top: 7px; }
+  @media (max-width: 850px) {
+    .radar .app { grid-template-columns: 205px minmax(0, 1fr); gap: 12px; }
+  }
+  @media (max-width: 680px) {
+    .radar .app { grid-template-columns: 1fr; padding-top: 12px; }
+    .radar .queue { padding: 12px; }
+    .radar .store-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .radar .store-button { padding: 7px 5px; }
+    .radar .store-button span:first-child { white-space: normal; }
+    .radar .stage { padding: 8px 7px; }
+    .radar .stage dl div { display: grid; gap: 1px; grid-template-columns: 1fr auto; }
+    .radar .metric { padding: 7px; }
+    .radar .timeline, .radar .metrics { gap: 5px; }
+  }
+  @media (max-width: 540px) {
+    .radar .timeline { grid-template-columns: 1fr; gap: 7px; }
+    .radar .stage dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3px 10px; }
+  }
+  .radar .event {
+    display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between;
+    gap: 3px 16px; padding: 10px 14px; margin-bottom: 10px; border-radius: 9px;
+    background: var(--dark); color: #fffefa;
+  }
+  .radar .event span { color: #d2e5d9; font-size: .83rem; }
+  .radar details { border: none; }
+  .radar summary { padding-inline: 0; }
+  .radar .store-list > li, .radar .timeline > li { margin: 0; }
+  @media print {
+    .radar .app { display: block; }
+    .radar .queue, .radar .controls, .radar .actions { display: none; }
+    .radar .workspace { border: 0; padding: 5px 0; }
+    .radar .event { background: #edf4ee; color: #163b30; }
+    .radar .event span { color: #163b30; }
+    .radar .metrics, .radar .timeline { break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="shell">
+    <div class="hero-top">
+      <div>
+        <p class="eyebrow">FDE 渠道智能体提案 · 雀巢速溶咖啡</p>
+        <h1>促销保供助手</h1>
+        <p class="hero-description">周六促销，早班车送来的货可能不够卖。帮客户经理在锁车前找出哪家店会缺货、差多少盒，以及该找谁处理。</p>
+        <dl class="proposal-facts">
+          <dt>提案人</dt><dd>王若</dd>
+          <dt>服务对象</dt><dd>负责连锁超市的雀巢客户经理</dd>
+          <dt>选题</dt><dd>配货与履约 · 促销前门店缺货预警</dd>
+        </dl>
+        <div class="hero-actions">
+          <a class="button" href="#demo">打开智能体演示 <span aria-hidden="true">↘</span></a>
+          <a href="#output">看智能体方案</a>
+        </div>
+      </div>
+      <div class="hero-result">
+        <p class="eyebrow">智能体输出示例</p>
+        <strong>城西店预计缺 60 盒</strong>
+        <p>周五 <b>12:00</b> 前请超市补货负责人确认，能否随周六早班车加配。</p>
+        <p class="note">杭州周末促销情境，数据为作业模拟。</p>
+      </div>
+    </div>
+    <nav class="module-nav" aria-label="提案目录">
+      <a href="#diagnosis"><strong>业务痛点</strong>总仓有货，门店为何仍会缺？</a>
+      <a href="#problem"><strong>选哪个问题</strong>一场促销、一个主推商品</a>
+      <a href="#output"><strong>智能体做什么</strong>算缺口、给期限、找对人</a>
+      <a href="#data"><strong>需要什么数据</strong>活动、销量、库存、配送</a>
+      <a class="nav-demo" href="#demo"><strong>交互演示</strong>换车次，试算补货</a>
+    </nav>
+    <a class="research-link" href="#research">行业背景调查 · 行业运转 / 渠道全景 / 关键词分析</a>
+  </div>
+</header>
+<main class="shell">
+  <section class="panel" id="diagnosis" aria-labelledby="diagnosis-heading">
+    <h2 id="diagnosis-heading">业务痛点</h2>
+    <p class="section-lead">总仓有货，城西店仍可能在周六卖断。等到门店报缺，早班车的加配窗口可能已经关了。</p>
+    <p>在作业情境里，采购确认活动，门店系统记录库存，仓配掌握到货车次。客户经理收到的是三份分开的信息。没人把它们放到同一个时间表上，回答<strong>这家店现有的货能撑到什么时候</strong>。</p>
+    <details>
+      <summary>查看货盘、价盘与配货的完整分析</summary>
+      <div class="detail-content">
+        <p>同一场促销，货盘要确认<strong>哪家店卖哪个规格</strong>，价盘要核对<strong>同款商品的实际到手价</strong>，配货要确定<strong>各店备多少、哪班车能送到</strong>。下表把三个问题展开成可验证的经营假设。</p>
+        <h3 id="diagnosis-table-title">判断什么、拿什么验证、AI 能帮哪一步</h3>
+      <div class="table-wrap" role="region" aria-labelledby="diagnosis-table-title" tabindex="0">
+        <table class="analysis-table diagnosis-table" role="table" aria-labelledby="diagnosis-table-title">
+          <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">业务问题</th><th role="columnheader" scope="col">雀巢场景与痛点</th><th role="columnheader" scope="col">怎么验证</th><th role="columnheader" scope="col">AI 值得做的事</th><th role="columnheader" scope="col">仍需数据或人解决</th></tr></thead>
+          <tbody role="rowgroup">
+            <tr role="row">
+              <th role="rowheader" scope="row">货盘<br>选什么上架</th>
+              <td role="cell" data-label="雀巢场景与痛点">1+2 已有大盒、单条和便捷装。即便是同一连锁，不同门店的货架空间、客群和购买习惯也可能不同。统一主推大盒，会不会让偏尝鲜的店卖得慢？</td>
+              <td role="cell" data-label="怎么验证">找同类门店比较大盒和小盒的销量、毛利及活动后剩货。比较时对齐售价、活动时段、陈列位置和有货天数。</td>
+              <td role="cell" data-label="AI 值得做的事">筛出可比门店，按规格汇总表现。资料够时建议哪些店试大盒堆头、哪些店试小盒，给出推荐依据。</td>
+              <td role="cell" data-label="仍需数据或人解决">顾客为什么没买，需要访谈或小范围换陈列验证。上架谈判、货架位置和新品资源由采购与渠道团队决定。</td>
+            </tr>
+            <tr role="row">
+              <th role="rowheader" scope="row">货盘与货架<br>到店后摆出来了吗</th>
+              <td role="cell" data-label="雀巢场景与痛点">门店表上显示 1+2 有库存，堆头可能已经空了，货还放在后仓。消费者会遇到买不到，品牌只看库存却发现不了。</td>
+              <td role="cell" data-label="怎么验证">同一时段核对堆头照片、门店收货、可售库存及收银销量。请店员确认是店里无货、尚未上架，还是标签和陈列位置有误。</td>
+              <td role="cell" data-label="AI 值得做的事">在有清晰照片和商品识别条件时，标记可能空架或陈列错误，生成巡店复核任务。</td>
+              <td role="cell" data-label="仍需数据或人解决">现场库存和摆放由门店复核。照片拍不到的后仓、遮挡商品和实物差异，需要人工盘点、理货。</td>
+            </tr>
+            <tr role="row">
+              <th role="rowheader" scope="row">价盘<br>哪些价差值得查</th>
+              <td role="cell" data-label="雀巢场景与痛点">1+2 电商组合装、会员券和商超活动价的规则不同。表面上一盒更便宜，换算每条或考虑满减条件后可能是另一回事。</td>
+              <td role="cell" data-label="怎么验证">先核对具体店铺和商品编码，再找同地区、同时间、同口味同规格的成交记录，对齐实付价、券的适用条件和赠品，查看价差期间商超活动销量及客户反馈。</td>
+              <td role="cell" data-label="AI 值得做的事">辅助识别商品规格和促销条件，以规则统一每条实付价，提示值得复核的可比价差。</td>
+              <td role="cell" data-label="仍需数据或人解决">私人券和真实支付记录需有权限才能取得。优惠谈判由渠道方处理，价差对销量的影响要结合活动和库存进一步验证。</td>
+            </tr>
+            <tr role="row" class="selected-problem">
+              <th role="rowheader" scope="row">配货与履约<br>各店备多少</th>
+              <td role="cell" data-label="雀巢场景与痛点">1+2 大盒统一参加周末促销。按平时卖货速度或平均分货，可能出现高销量店缺货、低销量店剩货。</td>
+              <td role="cell" data-label="怎么验证">找一次同规格促销，逐店对比历史同日销量、促销条件、开场库存、确认在途、实际缺货时段和剩货。识别缺货导致销量被压低的时段。</td>
+              <td role="cell" data-label="AI 值得做的事">有足够可比数据时，估计分店需求或给出区间。缺口用可复核规则计算，并把要先处理的门店列出来。</td>
+              <td role="cell" data-label="仍需数据或人解决">库存失真要盘点，缺少历史活动时要由业务人员确认假设。总仓可分多少和门店怎么分货由超市确认。</td>
+            </tr>
+            <tr role="row" class="selected-problem">
+              <th role="rowheader" scope="row">配货与履约<br>货能不能赶到</th>
+              <td role="cell" data-label="雀巢场景与痛点">总仓有 1+2，但门店可能要等到下一班车才收到。活动开卖时断货，原因可能出在截单、配载或到店后的上架。</td>
+              <td role="cell" data-label="怎么验证">对照订单、仓库分货、改车截止、计划到店、实际签收和上架时间，定位货停在哪一段。</td>
+              <td role="cell" data-label="AI 值得做的事">把门店缺口和配送班次对齐，给客户经理列出最晚确认时间、待核对事项和沟通对象。</td>
+              <td role="cell" data-label="仍需数据或人解决">仓库可用库存和运力是实际约束。仓配确认车辆，采购和门店确认改计划及上架。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+        <p class="note">雀巢 1+2 有公开的商超联动案例，案例披露了营销活动，门店级缺货和补货记录仍待取得。 <a href="https://www.iaiad.com/cn/award-case/2025/gold-award-25/3729.html">1+2 商超联动案例</a></p>
+      </div>
+    </details>
+  </section>
+
+  <section class="panel" id="problem" aria-labelledby="problem-heading">
+    <h2 id="problem-heading">选哪个问题</h2>
+    <p class="section-lead">选「配货与履约」。先帮一位雀巢客户经理判断，一场商超促销开始前，哪家店需要加配。</p>
+    <p>这个选题有清楚的<strong>处理人和截止时间</strong>，也能在活动后核对建议是否及时、货是否到店。货盘和价盘分析用来确定活动商品、促销条件与可比的历史销量。</p>
+    <div class="scene">
+      <h3>冬日热咖啡周末囤货节 · 城西店</h3>
+      <p>周末有 6 家店参加活动，主推雀巢 1+2 原味 48 条装。周五上午，小林看到超市总仓有 960 盒，城西店现有 132 盒，周六开门前只确认到货 24 盒。下一趟常规车周日下午才到。<strong>周五 12:00</strong> 是周六早班车的加配确认截止时间。</p>
+      <p class="note">小林、活动、门店及经营数字均为作业假设。 <a href="https://www.jd.com/jiage/1320e13e7efdd01bf221.html">48 条装公开商品示例</a></p>
+    </div>
+    <details>
+      <summary>查看销量和缺口怎么算</summary>
+      <div class="detail-content">
+        <p>前三次可比促销的周六模拟销量为 124、152、168 盒，本次取中间值 152 盒。加上周五剩余时段 24 盒、周日下午常规车到店前 40 盒，预计需求共 216 盒。</p>
+        <p class="formula">预计缺口 ＝ 216 盒需求 − 132 盒可售库存 − 24 盒确认在途 ＝ 60 盒。</p>
+      </div>
+    </details>
+  </section>
+
+  <section class="panel" id="output" aria-labelledby="output-heading">
+    <h2 id="output-heading">智能体做什么</h2>
+    <p class="section-lead">把「总仓还有货」变成一条能在截止前处理的补货待办。</p>
+    <ol class="steps">
+      <li><strong>对齐数据</strong>按门店、商品编码和库存更新时间，对齐活动、销量、库存与到货计划。</li>
+      <li><strong>算出风险</strong>按预计到货时间分段结算库存，找最早可能缺货的时段，按需补的盒数生成预警。</li>
+      <li><strong>给出动作</strong>列出联系对象、最晚确认时间和沟通草稿，由客户经理发起，超市仓配确认货量与车次。</li>
+    </ol>
+    <div class="output">
+      <p><strong>小林收到的提醒</strong>　城西店预计周六开始缺货，累计约差 60 盒。周五 12:00 前，请超市补货负责人确认能否随早班车加配 60 盒。</p>
+    </div>
+    <p class="note">需求取自可比活动的销量估算，库存缺口按规则计算。智能体把计算依据和缺失信息整理成可核对的提醒与沟通草稿。</p>
+  </section>
+
+  <section class="panel" id="data" aria-labelledby="data-heading">
+    <h2 id="data-heading">需要什么数据</h2>
+    <p class="section-lead">试点用双方授权导出的四张表，统一到门店、商品和时间。</p>
+    <div class="table-wrap" role="region" aria-label="试点数据和缺数处理" tabindex="0">
+      <table class="data">
+        <thead><tr><th scope="col">数据</th><th scope="col">从哪里拿</th><th scope="col">缺了怎么处理</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">活动计划</th><td>客户经理和采购。拿门店、商品、折扣、陈列和活动时间。</td><td>先请采购确认范围，再计算已确认的门店和商品。</td></tr>
+          <tr><th scope="row">历史销量</th><td>超市收银记录。找同店、同规格、折扣和陈列相近的促销。</td><td>用近期同类日期或相似门店给出估算区间，标记历史缺货时段。</td></tr>
+          <tr><th scope="row">可售库存</th><td>门店与仓库库存表。记录可售量、可分配量和更新时间。</td><td>门店库存缺失或过旧时提示盘点，门店缺口标为待核实。</td></tr>
+          <tr><th scope="row">在途与车次</th><td>超市补货与仓配。拿确认数量、到店时段、锁车时间和运力。</td><td>未确认或晚于核算时段的在途先排除。缺锁车时间时，先确认截止点。</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">试点可用的字段以合作超市授权为准。 <a href="https://www.walmart.cn/retail/">零售商数据共享示例</a></p>
+  </section>
+
+  <section class="panel demo-panel" id="demo" aria-labelledby="demo-heading">
+    <div class="demo-heading">
+      <div>
+        <h2 id="demo-heading">交互演示 · 促销补货雷达</h2>
+        <p class="section-lead">选一家门店，看看同一批货周六到和周日到有什么差别。</p>
+      </div>
+      <p class="note">离线演示 · 模拟数据</p>
+    </div>
+    <noscript><p>请在浏览器开启 JavaScript 后使用演示。</p></noscript>
+    <div class="radar" id="radar">
+      <div class="event">
+        <strong>杭州 · 冬日热咖啡周末囤货节</strong>
+        <span>周五 12:00 锁定周六早班车</span>
+      </div>
+      <div class="app">
+        <aside class="surface queue" aria-labelledby="radar-queue-title">
+          <header>
+            <h2 id="radar-queue-title">促销门店</h2>
+            <p id="radar-queue-summary"></p>
+          </header>
+          <ul class="store-list" id="radar-store-list" aria-label="按原配送计划判断的门店风险"></ul>
+        </aside>
+
+        <section class="surface workspace" aria-labelledby="radar-store-title">
+          <header>
+            <div class="detail-head">
+              <h2 id="radar-store-title">城西店</h2>
+              <span class="badge" id="radar-store-status"></span>
+            </div>
+            <p class="sku">雀巢 1+2 原味 48 条装 · 数量按盒计</p>
+          </header>
+
+          <section class="scenario" aria-labelledby="radar-scenario-title">
+            <h3 id="radar-scenario-title">试算配送方案</h3>
+            <div class="controls" role="group" aria-label="配送试算方案">
+              <button type="button" class="control" data-plan="original" aria-pressed="true">原配送计划</button>
+              <button type="button" class="control" data-plan="saturday" aria-pressed="false" id="radar-saturday">周六开门前加送</button>
+              <button type="button" class="control" data-plan="sunday" aria-pressed="false" id="radar-sunday">周日早上加送</button>
+            </div>
+            <p class="result" id="radar-result" role="status" aria-atomic="true"></p>
+          </section>
+
+          <div id="radar-calculation">
+            <dl class="metrics">
+              <div class="metric"><dt>预计总需求</dt><dd><span id="radar-demand"></span><span class="unit">盒</span></dd></div>
+              <div class="metric"><dt>累计未满足需求</dt><dd id="radar-gap-metric"><span id="radar-gap"></span><span class="unit">盒</span></dd></div>
+              <div class="metric"><dt>常规到货前剩余</dt><dd><span id="radar-remainder"></span><span class="unit">盒</span></dd></div>
+            </dl>
+            <h3 class="timeline-title">库存随时间怎么变</h3>
+            <ol class="timeline" id="radar-timeline" aria-label="按时段计算的门店库存"></ol>
+            <p class="legend"><span>预计能卖出的量</span><span>当时没货满足的量</span></p>
+          </div>
+
+          <p class="missing" id="radar-missing" hidden>缺少周五可售库存。请门店先盘点，再判断库存能撑多久。</p>
+
+          <section class="actions" aria-label="补货待办">
+            <div class="action-row">
+              <button class="primary" type="button" id="radar-generate" aria-controls="radar-todo" aria-expanded="false">生成待办</button>
+              <small id="radar-action-hint">把建议交给超市补货负责人确认。</small>
+            </div>
+            <div class="todo" id="radar-todo" hidden>
+              <label for="radar-todo-text"><strong>给业务同事的待办草稿</strong></label>
+              <textarea id="radar-todo-text" readonly></textarea>
+              <div class="action-row">
+                <button class="secondary" type="button" id="radar-copy">复制待办</button>
+                <small id="radar-copy-status" role="status"></small>
+              </div>
+            </div>
+          </section>
+
+          <details>
+            <summary>查看数据与试算口径</summary>
+            <p id="radar-basis"></p>
+            <p>各时段用期初库存加上该时段开始前的到货，再扣预计需求。未满足的需求按当时没货计入累计缺口，后到的货计入之后的库存。图中横条以本门店需求最高的时段为满格。</p>
+            <p>截止时间、门店和销量均为演示设定。加送方案需要超市确认总仓可分数量及车辆，待办保留在本页供用户核对。</p>
+          </details>
+        </section>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel" id="pilot" aria-labelledby="pilot-heading">
+    <h2 id="pilot-heading">怎么验证效果</h2>
+    <p>先用历史活动做回测，再跟一场新促销。用当时已经有的数据重算，对比原有补货流程。记录<strong>提醒比锁车早多久、漏掉了哪些实际缺货的门店、加配是否按时到店</strong>。活动结束后同时看有货情况和剩余库存，验证有没有为了减少缺货而备得过多。</p>
+  </section>
+
+  <section class="panel research" id="research" aria-labelledby="research-heading">
+    <h2 id="research-heading">行业背景调查</h2>
+    <p>以中国内地零售的包装速溶咖啡为范围，选雀巢 1+2 三合一作观察样本。</p>
+    <details id="industry">
+      <summary>行业怎么运转<span class="note">从品牌供货到顾客购买，追踪货、钱和数据。</span></summary>
+      <div class="detail-content"><h3>跟着一盒咖啡走一遍</h3>
+      <dl class="business-flow">
+        <div>
+          <dt>货怎么走</dt>
+          <dd>工厂生产和包装，品牌向零售商或经销商供货。以连锁超市为例，货可先到总仓，再按计划分到门店。 <a class="refs" href="https://www.nestle.com.cn/media/pressreleases/20251028-qingdao-nestle-laixi-factory-launches-dual-production-lines">雀巢莱西速溶产线</a></dd>
+        </div>
+        <div>
+          <dt>钱怎么走</dt>
+          <dd>顾客向销售方支付零售价，品牌、经销商和零售商按合同结算。遇到促销，还要看优惠由平台、商家或品牌承担多少。</dd>
+        </div>
+        <div>
+          <dt>数据怎么回来</dt>
+          <dd>品牌能从发货记录看到送出多少。要知道顾客买走多少、哪家门店还有货，要看零售商能共享的销售与库存记录。 <a class="refs" href="https://www.walmart.cn/retail/">沃尔玛中国零售链系统</a></dd>
+        </div>
+      </dl></div>
+    </details>
+    <details id="channels">
+      <summary>渠道全景<span class="note">用一张表对照主要购买入口、供货方式和调查数据。</span></summary>
+      <div class="detail-content">
+        <p>看渠道要分清<strong>顾客在哪下单、谁卖、谁发货</strong>。同一家超市可以同时做门店现场销售和即时配送。在线上，同品牌链接也可能由不同销售方经营，需核实店铺及授权关系。 <a class="refs" href="https://www.jd.com/hprm/1320ffded57c3c0381b0.html">京东雀巢 1+2 商品列表</a></p>
+        <h3 id="channel-table-title">雀巢 1+2 渠道对照</h3>
+        <div class="table-wrap" role="region" aria-labelledby="channel-table-title" tabindex="0">
+          <table class="channels-table" aria-describedby="channel-survey-note">
+            <thead><tr><th scope="col">购买入口</th><th scope="col">典型用途与雀巢公开线索</th><th scope="col">选择率</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">大型商超</th><td>大盒适合囤货，可在店内试饮或陈列推广。 <a href="https://m.eeo.com.cn/2026/0806/987904.shtml">负责人访谈</a> · <a href="https://www.iaiad.com/cn/award-case/2025/gold-award-25/3729.html">商超联动</a></td><td>34.87%</td></tr>
+              <tr><th scope="row">小店、便利店</th><td>适合顺手买、少量尝鲜。雀巢在小型零食渠道提供单条和便捷装，便利店铺货范围待确认。 <a href="https://m.eeo.com.cn/2026/0806/987904.shtml">负责人访谈</a></td><td>33.51%</td></tr>
+              <tr><th scope="row">综合电商</th><td>顾客看规格、比价、买整盒。雀巢京东自营页有原味、特浓及不同条数。 <a href="https://mall.jd.com/view_search-620476-17247002-99-1-20-1.html">京东自营商品页</a></td><td>47.90%</td></tr>
+              <tr><th scope="row">即时零售</th><td>顾客在线下单，附近门店拣货送出。雀巢咖啡在美团闪购合作范围内。 <a href="https://www.nestle.com.cn/media/pressreleases/20230428-nestle-establishes-partnership-with-meituan-instashopping">合作公告</a></td><td>36.34%</td></tr>
+              <tr><th scope="row">内容电商</th><td>短视频和直播展示冲泡方法、带动尝鲜。1+2 做过直播与商超联动。 <a href="https://www.iaiad.com/cn/award-case/2025/gold-award-25/3729.html">活动案例</a></td><td>35.08%</td></tr>
+              <tr><th scope="row">社区团购</th><td>按社区集中订购。雀巢速溶咖啡的具体合作与销售情况待核实。</td><td>26.26%</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="note" id="channel-survey-note">选择率来自艾媒 2025 年速溶咖啡消费者多选调查。同一顾客可选多个入口，数值合计可能超过 100%。中国内地雀巢速溶咖啡的品牌分渠道销售额仍待取得。 <a href="https://www.iimedia.cn/c400/107753.html">艾媒 2025 年调查</a></p>
+        <details>
+          <summary>查看历史数据和销售额口径</summary>
+          <div class="detail-content"><ul>
+        <li><strong>不同年份的消费者调查。</strong> 2024 年调查中的综合电商为 49.81%、即时零售 43.20%、线下综合超市 40.79%、小店与便利店 35.32%。公开网页未详列该题样本量及两期抽样差异，因此不据此判断渠道销售份额涨跌。 <a class="refs" href="https://www.iimedia.cn/c400/107753.html">艾媒 2025 年调查</a> · <a class="refs" href="https://www.iimedia.cn/c1061/102687.html">艾媒 2024 年调查</a></li>
+        <li><strong>行业销售额监测。</strong> 尼尔森 IQ 的 2022 年速溶咖啡零售监测显示，线上销售额占比接近 70%。按线下细分渠道看，大超市的销售重要性为 29.2%，便利店销售额同比增长 21.7%。这组历史数据衡量的是品类销售额或增速，适合作为行业参照。 <a class="refs" href="https://nielseniq.cn/global/zh/insights/report/2023/niq-2023-china-coffee-insight/">尼尔森 IQ 原始发布</a></li>
+        <li><strong>雀巢品牌各渠道销售额。</strong> 在查到的公开资料里，中国内地雀巢速溶咖啡各渠道的销售额和占比仍待取得。雀巢披露的 2026 年前三季度电商占比 21.6% 采用全球集团总销售额口径。若要算作业所需的占比，需要取得同一时期中国内地雀巢速溶咖啡的分渠道零售额，统一退货和渠道归类后，用各渠道零售额除以品牌全渠道零售额。每笔成交只归一个渠道，完整覆盖后各渠道份额合计 100%（四舍五入可能有尾差）。例如即时零售订单按下单入口归类，避免和门店现场成交重复。 <a class="refs" href="https://www.nestle.com/media/pressreleases/allpressreleases/nine-month-sales-2026">雀巢集团财报</a></li>
+      </ul></div>
+        </details>
+      </div>
+    </details>
+    <details id="keywords">
+      <summary>麦肯锡关键词分析<span class="note">从市场、消费者到战略选项，逐项列出经营问题。</span></summary>
+      <div class="detail-content"><p id="keywords-table-intro" class="section-lead">把行业关键词翻成具体问题，再看公开资料回答到哪一步，以及实际经营中还要查什么。</p>
+      <div class="table-wrap" role="region" aria-label="速溶咖啡的八组关键词" tabindex="0">
+        <table class="analysis-table keywords-table" role="table" aria-label="速溶咖啡的八组关键词" aria-describedby="keywords-table-intro">
+          <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">关键词</th><th role="columnheader" scope="col">想弄清什么</th><th role="columnheader" scope="col">对雀巢 1+2 的观察</th></tr></thead>
+          <tbody role="rowgroup">
+            <tr role="row">
+              <th role="rowheader" scope="row">市场</th>
+              <td role="cell" data-label="想弄清什么">顾客都在哪买？</td>
+              <td role="cell" data-label="对雀巢 1+2 的观察">综合电商、即时零售和线下商超都是购买入口。渠道调查能回答消费者选了哪些入口。要判断哪个渠道为雀巢贡献最多，需要同一时期的品牌分渠道零售额。 <a href="#channel-table-title">查看渠道调查</a></td>
+            </tr>
+            <tr role="row">
+              <th role="rowheader" scope="row">消费者</th>
+              <td role="cell" data-label="想弄清什么">顾客什么时候喝，一次买多少？</td>
+              <td role="cell" data-label="对雀巢 1+2 的观察">办公和学习是行业调查提到的饮用场景。初次尝鲜是否更愿意买小包装、常喝的人是否更愿意买大盒，可以用门店分规格销量和顾客访谈核实。 <a href="https://www.iimedia.cn/c400/111648.html">艾媒 2026 年行业报告</a></td>
+            </tr>
+            <tr role="row">
+              <th role="rowheader" scope="row">价值链</th>
+              <td role="cell" data-label="想弄清什么">谁决定卖什么，谁负责把货送到？</td>
+              <td role="cell" data-label="对雀巢 1+2 的观察">以连锁超市为例，品牌客户经理和超市采购对齐商品及活动，仓配安排分货，门店负责收货和上架。总仓有货、门店签收、货架有货是三个需要分别确认的状态。</td>
+            </tr>
+            <tr role="row">
+              <th role="rowheader" scope="row">竞争格局</th>
+              <td role="cell" data-label="想弄清什么">顾客不在这家店买，会买什么？</td>
+              <td role="cell" data-label="对雀巢 1+2 的观察">顾客可能转买另一种速溶咖啡，也可能换到线上买同款 1+2。前者要看同一货架上的品牌和风味，后者要看同款到手价、到货时间和门店是否有货。 <a href="https://www.saturnbird.cn/">三顿半官网</a> · <a href="https://www.jd.com/hprm/1320ffded57c3c0381b0.html">京东 1+2 商品列表</a></td>
+            </tr>
+            <tr role="row">
+              <th role="rowheader" scope="row">单店盈利</th>
+              <td role="cell" data-label="想弄清什么">超市做这次促销值不值？</td>
+              <td role="cell" data-label="对雀巢 1+2 的观察">同时看多卖了多少盒、每盒还赚多少、谁承担优惠，以及活动后剩多少货。缺货会影响观察到的销量，复盘时需要把缺货时段标出来。实际毛利和费用待向零售商核实。</td>
+            </tr>
+            <tr role="row">
+              <th role="rowheader" scope="row">核心能力</th>
+              <td role="cell" data-label="想弄清什么">跨渠道管理要先对上什么？</td>
+              <td role="cell" data-label="对雀巢 1+2 的观察">先对上 SKU，也就是具体的口味、规格和包装。京东自营商品页可见原味 30 条、原味 90 条、特浓 30 条和特浓 90 条。对齐商品编码和盒数后，才能核对销量、价格和库存。 <a href="https://mall.jd.com/view_search-620476-17247002-99-1-20-1.html">雀巢咖啡京东自营商品页</a></td>
+            </tr>
+            <tr role="row">
+              <th role="rowheader" scope="row">风险</th>
+              <td role="cell" data-label="想弄清什么">促销最容易在哪一步出问题？</td>
+              <td role="cell" data-label="对雀巢 1+2 的观察">需要验证三种情况：主推规格不适合这家店、同款在其他渠道出现明显实付价差、配送赶不上实际销售。分别查门店分规格表现、同款价格和到货时间。</td>
+            </tr>
+            <tr role="row">
+              <th role="rowheader" scope="row">战略选项</th>
+              <td role="cell" data-label="想弄清什么">渠道负责人可以改动什么？</td>
+              <td role="cell" data-label="对雀巢 1+2 的观察">可以和采购调整主推规格，找对应销售方核实优惠，也可以在仓配锁车前协调补货。作业聚焦第三个动作，围绕一场活动、一个商品和一个调整截止时间做判断。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div></div>
+    </details>
+  </section>
+</main>
+<script>
+(() => {
+  "use strict";
+
+  const stages = ["周五剩余时段", "周六促销", "周日常规到货前"];
+  const stores = [
+    { name: "城西店", stock: 132, standard: [0, 24, 0], demand: [24, 152, 40] },
+    { name: "滨江店", stock: 118, standard: [0, 18, 0], demand: [18, 112, 32] },
+    { name: "城北店", stock: 136, standard: [0, 12, 0], demand: [20, 110, 38] },
+    { name: "下沙店", stock: null, standard: [0, 18, 0], demand: [20, 104, 28] },
+    { name: "拱墅店", stock: 148, standard: [0, 18, 0], demand: [20, 104, 27] },
+    { name: "临平店", stock: 128, standard: [0, 16, 0], demand: [16, 88, 26] }
+  ];
+  const planPeriods = { original: -1, saturday: 1, sunday: 2 };
+
+  function project(store, plan = "original", extra = 0) {
+    if (store.stock === null) return null;
+    let remainder = store.stock;
+    const periods = store.demand.map((demand, index) => {
+      const opening = remainder;
+      const additional = planPeriods[plan] === index ? extra : 0;
+      const arrivals = store.standard[index] + additional;
+      const served = Math.min(demand, opening + arrivals);
+      const unmet = demand - served;
+      remainder = opening + arrivals - served;
+      return { opening, arrivals, demand, served, unmet, remainder };
+    });
+    return {
+      periods,
+      totalDemand: periods.reduce((sum, period) => sum + period.demand, 0),
+      gap: periods.reduce((sum, period) => sum + period.unmet, 0),
+      firstGap: periods.findIndex(period => period.unmet > 0),
+      remainder
+    };
+  }
+
+  const queue = stores.map(store => ({ store, baseline: project(store) }));
+  const root = document.getElementById("radar");
+  const byId = id => root.querySelector("#radar-" + id);
+  const storeList = byId("store-list");
+  const controls = Array.from(root.querySelectorAll("[data-plan]"));
+  const storeButtons = new Map();
+  let selected = queue[0];
+  let plan = "original";
+
+  function createQueue() {
+    const riskCount = queue.filter(entry => entry.baseline?.gap > 0).length;
+    const missingCount = queue.filter(entry => entry.baseline === null).length;
+    byId("queue-summary").textContent = queue.length + " 家参促 · 原计划 " + riskCount + " 家有风险 · " + missingCount + " 家待核实";
+    for (const entry of queue) {
+      const { store, baseline } = entry;
+      const item = document.createElement("li");
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "store-button";
+      const name = document.createElement("span");
+      name.textContent = store.name;
+      const badge = document.createElement("span");
+      badge.className = "badge " + (baseline === null ? "pending" : baseline.gap ? "risk" : "ok");
+      badge.textContent = baseline === null ? "待核实" : baseline.gap ? "缺货风险" : "预计够卖";
+      const detail = document.createElement("small");
+      detail.textContent = baseline === null ? "缺周五库存" : baseline.gap ? "原计划缺 " + baseline.gap + " 盒" : "原计划库存够用";
+      button.append(name, badge, detail);
+      button.addEventListener("click", () => {
+        if (entry === selected) return;
+        selected = entry;
+        plan = "original";
+        update();
+      });
+      storeButtons.set(store.name, button);
+      item.append(button);
+      storeList.append(item);
+    }
+  }
+
+  function renderTimeline(periods) {
+    const scale = Math.max(...periods.map(period => period.demand), 1);
+    byId("timeline").innerHTML = periods.map((period, index) => {
+      const { opening, arrivals, demand, served, unmet, remainder } = period;
+      return `<li class="stage${unmet ? " needs-stock" : ""}">
+        <h3>${stages[index]}</h3>
+        <div class="bar" aria-hidden="true">
+          <span class="served" style="width:${served / scale * 100}%"></span>
+          <span class="unmet" style="width:${unmet / scale * 100}%"></span>
+        </div>
+        <dl>
+          <div><dt>期初库存</dt><dd>${opening} 盒</dd></div>
+          <div><dt>期初到货</dt><dd>${arrivals} 盒</dd></div>
+          <div><dt>预计需求</dt><dd>${demand} 盒</dd></div>
+          <div><dt>未满足</dt><dd class="${unmet ? "short" : ""}">${unmet} 盒</dd></div>
+          <div><dt>期末剩余</dt><dd>${remainder} 盒</dd></div>
+        </dl>
+      </li>`;
+    }).join("");
+  }
+
+  function update() {
+    const { store, baseline } = selected;
+    const extra = baseline?.gap || 24;
+    const outcome = plan === "original" ? baseline : project(store, plan, extra);
+    const status = outcome === null ? "pending" : outcome.gap > 0 ? "risk" : "ok";
+
+    for (const entry of queue) {
+      storeButtons.get(entry.store.name).setAttribute("aria-pressed", String(entry === selected));
+    }
+    for (const button of controls) {
+      button.setAttribute("aria-pressed", String(button.dataset.plan === plan));
+      button.disabled = outcome === null && button.dataset.plan !== "original";
+    }
+
+    byId("store-title").textContent = store.name;
+    byId("saturday").textContent = "周六开门前加送 " + extra + " 盒";
+    byId("sunday").textContent = "周日早上加送 " + extra + " 盒";
+    byId("store-status").className = "badge " + status;
+    byId("store-status").textContent = { risk: "预计缺货", ok: "预计够卖", pending: "库存待核实" }[status];
+    byId("result").dataset.status = status;
+    byId("calculation").hidden = outcome === null;
+    byId("missing").hidden = outcome !== null;
+    byId("todo").hidden = true;
+    byId("generate").setAttribute("aria-expanded", "false");
+    byId("copy-status").textContent = "";
+    byId("action-hint").textContent = outcome === null ? "向门店索取可售库存。" : "把建议交给超市补货负责人确认。";
+
+    const knownArrival = store.standard[1];
+    byId("basis").textContent = "周五上午可售库存 " + (store.stock === null ? "待核实" : store.stock + " 盒") +
+      "，周六开门前常规到货 " + knownArrival + " 盒。周五、周六、周日常规到货前的预计需求依次为 " +
+      store.demand.join("、") + " 盒。演示设定总仓有 960 盒，各门店实际能分到多少仍由超市确认。";
+    if (!outcome) {
+      byId("result").textContent = "可售库存待确认，确认后才能试算缺口和到货方案。";
+      return;
+    }
+
+    byId("demand").textContent = outcome.totalDemand;
+    byId("gap").textContent = outcome.gap;
+    byId("gap-metric").dataset.tone = status;
+    byId("remainder").textContent = outcome.remainder;
+    renderTimeline(outcome.periods);
+
+    if (plan === "sunday" && outcome.periods[1].unmet > 0) {
+      byId("result").textContent = "周日才到货，周六仍有 " + outcome.periods[1].unmet +
+        " 盒需求来不及满足。周日常规到货前预计还剩 " + outcome.remainder + " 盒。";
+    } else if (outcome.gap > 0) {
+      byId("result").textContent = stages[outcome.firstGap] + "期间可能先缺货，累计预计有 " + outcome.gap + " 盒需求无法及时满足。";
+    } else {
+      byId("result").textContent = "预计能撑到周日下午的常规到货，期间缺口为 0 盒。" +
+        (plan === "original" ? "" : "加送车次仍需超市确认。");
+    }
+  }
+
+  function draftTodo() {
+    const { store, baseline } = selected;
+    const product = store.name + "｜雀巢 1+2 原味 48 条装";
+    if (!baseline) {
+      return "【" + product + "】请门店先核对周五上午可售库存，反馈盒数和盘点时间。收到库存后，再核对已确认到货和促销缺口。";
+    }
+    if (baseline.gap === 0) {
+      return "【" + product + "】按原计划预计够卖，建议维持原配送安排。请活动开始前确认已排车次和门店上架情况。";
+    }
+    const saturdayGap = baseline.periods[1].unmet;
+    if (plan === "sunday" && saturdayGap === 0) {
+      return "【" + product + "】请超市补货负责人确认周日早上能否加送 " + baseline.gap +
+        " 盒，并确保在预计缺货前到店。当前试算显示周六库存够用，请回复可分配量和预计到店时间。";
+    }
+    const late = plan === "sunday" ? "若改到周日早上送，预计周六还有 " + saturdayGap + " 盒需求来不及满足。" : "";
+    return "【" + product + "】请周五 12:00 前找超市补货负责人确认，能否从总仓加配 " + baseline.gap +
+      " 盒，随周六早班车到店。原计划到下次常规到货前预计有 " + baseline.gap +
+      " 盒缺口。" + late + "请回复可分配量和可行的到店时间。";
+  }
+
+  for (const button of controls) {
+    button.addEventListener("click", () => {
+      if (plan === button.dataset.plan) return;
+      plan = button.dataset.plan;
+      update();
+    });
+  }
+
+  byId("generate").addEventListener("click", () => {
+    byId("todo-text").value = draftTodo();
+    byId("todo").hidden = false;
+    byId("generate").setAttribute("aria-expanded", "true");
+    byId("todo-text").focus();
+  });
+
+  byId("copy").addEventListener("click", async () => {
+    const field = byId("todo-text");
+    try {
+      await navigator.clipboard.writeText(field.value);
+      byId("copy-status").textContent = "已复制。";
+    } catch {
+      field.focus();
+      field.select();
+      byId("copy-status").textContent = "已选中文字，可以手动复制。";
+    }
+  });
+
+  createQueue();
+  update();
+})();
+
+(() => {
+  function revealLinkedDetails() {
+    const target = document.getElementById(location.hash.slice(1));
+    if (!target) return;
+    let opened = false;
+    for (let ancestor = target; ancestor; ancestor = ancestor.parentElement) {
+      if (ancestor.tagName === 'DETAILS' && !ancestor.open) {
+        ancestor.open = true;
+        opened = true;
+      }
+    }
+    if (opened) target.scrollIntoView();
+  }
+
+  window.addEventListener('hashchange', revealLinkedDetails);
+  revealLinkedDetails();
+})();
+</script>
+</body>
+</html>
